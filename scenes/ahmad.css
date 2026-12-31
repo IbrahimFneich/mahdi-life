@@ -1,0 +1,34 @@
+/* بقيّة الله في أرضه (Kamal al-Din 2:384): the words keep to the right over a soft full-height column, the room takes the left; on
+   phones they sit on top and the room keeps the lower part. One breakpoint (820px), as in the canvas. Shape: scenes/salat.css. */
+.ahmad .stage { background: #0a0d0a; }
+.ahmad .stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to left, rgba(9, 13, 10, .72) 0%, rgba(9, 13, 10, .7) 36%, rgba(9, 13, 10, .5) 45%, rgba(9, 13, 10, .18) 55%, rgba(9, 13, 10, 0) 64%); }
+.ahmad .ahm-t { top: 10vh; max-width: min(100%, 33rem); }
+.ahmad .cap { line-height: 2; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.ahmad .ahm-pull { font-size: 1.75em; line-height: 2.05; color: var(--gold-hi); }
+.ahmad .kick { color: var(--green-hi); }
+.ahmad .src { background: rgba(9, 13, 10, .72); }
+.ahmad .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.ahm-gloss { margin: 1.1rem 0 0; max-width: 33rem; font: .86rem / 1.9 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.ahm-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 820px) {
+  .ahmad .stage::after { display: none; }
+  .ahmad .ahm-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .ahmad .ahm-t::before { content: ""; position: absolute; z-index: -1; inset: -8vh 0 -5vh; pointer-events: none; background: linear-gradient(to bottom, rgba(9, 13, 10, .93) 82%, rgba(9, 13, 10, 0)); }
+  .ahmad .cap { max-width: none; font-size: 1.08rem; line-height: 1.95; }
+  .ahmad .ahm-pull { font-size: 1.32rem; line-height: 1.95; }
+  .ahmad .src { font-size: .64rem; margin-top: .4rem; }
+  .ahm-gloss { max-width: none; font-size: .74rem; line-height: 1.7; margin-top: .6rem; }
+}
+html:not(.fx-on) .ahmad .stage::after, html:not(.fx-on) .ahmad .ahm-t::before { display: none; }
+:root:not(.fx-on) .ahmad .stage { padding-bottom: 90vh; } /* the still picture keeps the last screen */
+/* English runs under each Arabic line */
+html.en .ahmad .cap > .en { max-width: none; }
+html.en .ahm-gloss > .en { font-size: .88em; max-width: none; line-height: 1.5; }
+@media (max-width: 820px) {
+  html.en .ahmad .cap { font-size: 1rem; line-height: 1.6; }
+  html.en .ahmad .cap > .en { line-height: 1.42; }
+  html.en .ahmad .src { font-size: .6rem; line-height: 1.4; }
+  html.en .ahm-gloss { font-size: .66rem; line-height: 1.45; margin-top: .3rem; } /* the last note ends above the two figures */
+  html.en .ahm-gloss > .en { font-size: .84em; line-height: 1.24; margin-top: .2em; }
+  html.en .ahmad .kick > .en { margin-top: .1em; }
+}

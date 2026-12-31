@@ -1,0 +1,42 @@
+/* مولد ابنه (Kamal al-Din 2:424–425): the words keep to a right-hand column over a soft dark scrim; on phones they sit on
+   top and the house keeps the lower part. One breakpoint (820px), as in the canvas. Shape: scenes/salat.css. */
+.walad .stage { background: #0a0814; }
+.walad .wld-t { top: 8vh; max-width: min(100%, 33rem); }
+.walad .wld-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(10, 8, 20, .9), rgba(10, 8, 20, .62) 62%, rgba(10, 8, 20, 0));
+}
+.walad .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.walad .wld-ans { font-size: 1.45em; line-height: 1.8; color: var(--gold-hi); }
+.walad .kick { color: var(--green-hi); }
+.walad .src { background: rgba(10, 8, 20, .72); }
+.walad .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.wld-gloss { margin: 1.1rem 0 0; max-width: 33rem; font: .84rem / 1.9 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.wld-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 820px) {
+  .walad .wld-t { left: 0; right: 0; max-width: 100%; }
+  .walad .wld-t::before { inset: -8vh 0 -5vh; background: linear-gradient(to bottom, rgba(10, 8, 20, .93) 82%, rgba(10, 8, 20, 0)); }
+  .walad .cap { max-width: none; font-size: .98rem; line-height: 1.75; }
+  .walad .wld-ans { font-size: 1.2rem; line-height: 1.7; }
+  .walad .src { font-size: .64rem; margin-top: .4rem; }
+  .wld-gloss { max-width: none; font-size: .74rem; line-height: 1.7; margin-top: .6rem; }
+}
+html:not(.fx-on) .walad .wld-t::before { display: none; }
+:root:not(.fx-on) .walad .stage { padding-bottom: 90vh; } /* the still picture keeps the last screen */
+/* English */
+html.en .wld-gloss > .en { font-size: .88em; max-width: none; }
+@media (max-width: 820px) { /* English runs under each Arabic line: tighter lines, so the words stay above the picture */
+  html.en .walad .cap { line-height: 1.62; }
+  html.en .walad .cap > .en { max-width: none; line-height: 1.45; }
+  html.en .walad .src { font-size: .62rem; line-height: 1.5; margin-top: .4rem; }
+  html.en .wld-gloss > .en { font-size: .8em; line-height: 1.45; }
+}
+@media (max-width: 820px) {
+  html.en .walad .wld-t::before { background: linear-gradient(to bottom, rgba(10, 8, 20, .93) 92%, rgba(10, 8, 20, 0)); }
+  html.en .wld-gloss { font-size: .7rem; line-height: 1.55; margin-top: .4rem; }
+  html.en .wld-gloss > .en { font-size: .86em; line-height: 1.32; margin-top: .3em; }
+}
+@media (min-width: 821px) and (max-height: 820px) { /* a laptop's height: the last note ends above the dock */
+  html.en.fx-on .wld-gloss { font-size: .76rem; line-height: 1.65; margin-top: .6rem; }
+  html.en.fx-on .wld-gloss > .en { line-height: 1.38; }
+}

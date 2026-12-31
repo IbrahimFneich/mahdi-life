@@ -1,0 +1,60 @@
+/* الغلاف «الشمس والسحاب» (Kamal al-Din 2:483–485, the letter to Ishaq b. Ya'qub). The words keep to the right over a soft
+   dark panel of their own (the picture is a bright day for a third of the scroll); on phones they sit on top and the land
+   keeps the lower part. One breakpoint (640px), as in the canvas. Title and chip shapes: askari-life/scenes/wazir.css. */
+.shams .stage { background: #050b14; }
+.shams .cover-meta, .shams .shm-title, .shams .ov, .shams .cover-hint { z-index: 2; }
+.shams .cover-meta { z-index: 3; color: var(--green-hi); } /* above the title's column */
+.shm-title { position: absolute; top: 0; bottom: 0; right: max(6vw, var(--gut-r)); margin: auto 0; height: fit-content; max-width: min(calc(100% - 32px), 36rem); }
+.shm-title::before, .shams .shm-q::before {
+  content: ""; position: absolute; z-index: -1; inset: -100vh -8vw -100vh -15vw; /* a full-height column on the words' side, clipped by the stage */ pointer-events: none;
+  background: linear-gradient(to left, rgba(5, 16, 14, .76) 0%, rgba(5, 16, 14, .72) 45%, rgba(5, 16, 14, .6) 66%, rgba(5, 16, 14, .26) 85%, rgba(5, 16, 14, 0) 100%);
+}
+.shm-title::before, .shams .shm-n::before { opacity: .7; }
+.shm-k { margin: 0; font: 500 .85rem var(--f-ui); color: var(--green-hi); }
+.shm-name { margin: .2rem 0 0; font: 700 clamp(2.8rem, 5.2vw + .4rem, 5.6rem) / 1.3 var(--f-naskh); color: var(--pearl); text-shadow: 0 2px 34px rgba(0, 0, 0, .7); text-wrap: balance; }
+.shm-name span { display: block; color: var(--green-hi); }
+.shm-saw { margin: .1rem 0 0; font: 400 clamp(1.1rem, 1.2vw + .7rem, 1.7rem) var(--f-ruqaa); color: var(--gold-hi); }
+.shm-sub { margin: 1.1rem 0 0; font-size: 1.05em; line-height: 1.9; color: var(--fg); max-width: 30rem; text-wrap: pretty; text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
+.shams .shm-q { top: 14vh; max-width: min(calc(100% - 32px), 32rem); }
+.shams .kick { color: var(--green-hi); }
+.shams .cap { line-height: 2.05; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.shams .src { background: rgba(5, 13, 16, .84); }
+.shams .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.shams .shm-hero { font-size: 1.25em; }
+.shm-hero b { display: block; margin-top: .3rem; font: 700 clamp(1.7rem, 2.1vw + .5rem, 2.7rem) / 1.75 var(--f-naskh); color: var(--green-hi); text-wrap: balance; }
+.shm-gloss { margin: .9rem 0 0; max-width: 32rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.shm-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .shm-title { top: 12vh; bottom: auto; margin: 0; right: var(--gut-r); left: var(--gut); max-width: none; }
+  .shm-name { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+  .shams .shm-q { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .shams .shm-q::before { inset: -16vh 0 -7vh; background: linear-gradient(to bottom, rgba(5, 13, 16, .92) 74%, rgba(5, 13, 16, 0)); opacity: 1; }
+  .shams .cap { font-size: .98rem; line-height: 1.95; max-width: none; }
+  .shams .src { font-size: .66rem; margin-top: .4rem; }
+  .shams .shm-hero { font-size: 1.1rem; }
+  .shm-hero b { font-size: 1.5rem; line-height: 1.7; margin-top: .1rem; }
+  .shm-gloss { font-size: .7rem; line-height: 1.7; margin-top: .5rem; }
+}
+/* Reduced motion: the stage flows; the title stacks with the captions and the land keeps a clear screen at the foot */
+:root:not(.fx-on) .shm-title { position: relative; inset: auto; margin: 0 var(--gut-r) 0 var(--gut); }
+:root:not(.fx-on) .shams .stage { padding-bottom: 88vh; }
+:root:not(.fx-on) .shm-title::before, :root:not(.fx-on) .shams .shm-q::before { display: none; }
+:root:not(.fx-on) .shams .cover-meta { position: relative; top: auto; right: auto; margin-inline: 4vw; }
+@media (min-width: 641px) { :root:not(.fx-on) .shams .shm-q { margin: 0 max(4vw, var(--gut-r)) 0 auto; max-width: min(92vw, 34rem); } }
+/* English runs under each Arabic line; the cover's English keeps to the Arabic's right edge, as in askari-life/scenes/wazir.css */
+html.en .shams .cap > .en { max-width: none; }
+html.en .shm-gloss > .en { font-size: .88em; max-width: none; line-height: 1.5; }
+html.en .shams .cover-meta { flex-wrap: wrap; row-gap: 0; }
+html.en .shams .cover-meta > .en { flex: 0 0 100%; margin: 0; max-width: none; text-align: right; font-size: .85em; }
+html.en .shm-title .en { text-align: right; margin-left: auto; max-width: none; }
+html.en .shm-k { margin-bottom: .6rem; }
+html.en .shm-k > .en { display: inline; margin-right: .7em; font-size: .9em; }
+html.en .shm-name > .en { font-size: .34em; line-height: 1.4; margin-top: .1em; }
+html.en .shm-saw > .en { font-size: .7em; margin-top: 0; }
+html.en .shams .cover-hint > .en { text-align: center; margin: 0; max-width: none; font-size: .85em; }
+@media (max-width: 640px) {
+  html.en .shams .src { font-size: .6rem; line-height: 1.4; }
+  html.en .shm-gloss { font-size: .68rem; line-height: 1.52; margin-top: .4rem; }
+  html.en .shm-gloss > .en { font-size: .88em; line-height: 1.34; margin-top: .3em; }
+}
+:root:not(.fx-on) .shams .cover-hint { display: none; } /* still layout: the scroll hint would sit under the dock */

@@ -1,0 +1,47 @@
+/* ستّة أيّام (Kamal al-Din 2:516 no. 44): the narrator's lines (.sm-t) and the letter's lines (.sm-w) keep to a right-hand column
+   over a full-height dark column that fades toward the picture; on phones they sit on top and the picture keeps the lower part. One breakpoint (820px), as in the
+   canvas. Shape: askari-life ishaq.css. */
+.samuri .stage { background: #070a0c; }
+.samuri .sm-t { top: 11vh; max-width: min(100%, 35rem); }
+.samuri .sm-w { top: 12vh; right: 4vw; left: auto; max-width: 54vw; }
+.samuri .stage::after { /* the column the words stand on: full height, dark at the edge, gone before the picture */
+  content: ""; position: absolute; z-index: 1; inset: 0 0 0 auto; width: 66vw; pointer-events: none;
+  background: linear-gradient(to left, rgba(7, 10, 12, .74), rgba(7, 10, 12, .68) 52%, rgba(7, 10, 12, .36) 76%, rgba(7, 10, 12, 0));
+}
+.samuri .cap { font-size: 1.24em; line-height: 1.95; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.samuri .sm-q .cap > b, .samuri .sm-q .cap > span { display: block; }
+.samuri .sm-q .cap > b { font-size: 1.34em; line-height: 1.95; color: var(--gold-hi); }
+.samuri .kick { color: var(--green-hi); font-size: .86rem; }
+.samuri .sm-d { top: 24vh; }
+.samuri .sm-d .kick { font: 400 1.7rem/1.6 var(--f-naskh); color: var(--gold-hi); }
+.samuri .sm-w .qt { max-width: none; font-size: clamp(1.4rem, min(3vw, 5.4vh), 3rem); line-height: 1.75; color: var(--pearl); text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 26px rgba(0, 0, 0, .85); }
+.samuri .sm-w .qt > span:not(.en) { display: block; }
+.samuri .sm-w .qt > .hi { color: var(--gold-hi); font-size: 1.12em; }
+.samuri .src { background: rgba(7, 10, 12, .74); max-width: 34rem; }
+.samuri .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.sm-gloss { margin: .7rem 0 0; max-width: 35rem; font: .88rem / 1.95 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .9); }
+.sm-gloss b { color: var(--gold-hi); font-weight: 500; font-size: 1.12em; }
+@media (max-width: 820px) {
+  .samuri .sm-t, .samuri .sm-w { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .samuri .stage::after { display: none; }
+  .samuri .sm-t::before, .samuri .sm-w::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -8vh 0 -6vh; background: linear-gradient(to bottom, rgba(7, 10, 12, .93) 78%, rgba(7, 10, 12, 0)); }
+  .samuri .cap { max-width: none; font-size: 1.14rem; line-height: 1.95; }
+  .samuri .sm-w .qt { font-size: clamp(1.1rem, 6vw, 2.2rem); line-height: 1.78; }
+  .samuri .kick { font-size: .8rem; }
+  .samuri .src { font-size: .66rem; margin-top: .4rem; }
+  .sm-gloss { font-size: .78rem; line-height: 1.75; margin-top: .5rem; }
+}
+html:not(.fx-on) .samuri .stage::after, html:not(.fx-on) .samuri .ov::before { display: none; }
+:root:not(.fx-on) .samuri .stage { padding-bottom: 90vh; }
+/* English runs under each Arabic line */
+html.en .samuri .cap > .en { max-width: none; }
+html.en .sm-gloss > .en { font-size: .88em; max-width: none; line-height: 1.5; }
+html.en .samuri .sm-w .qt > .en { max-width: 27em; margin-left: auto; } /* under its Arabic, on the dark side of the picture */
+@media (max-width: 820px) {
+  html.en .samuri .cap { font-size: 1rem; line-height: 1.6; }
+  html.en .samuri .cap > .en { line-height: 1.42; }
+  html.en .samuri .src { font-size: .6rem; line-height: 1.4; }
+  html.en .sm-gloss { font-size: .68rem; line-height: 1.45; margin-top: .4rem; }
+  html.en .sm-gloss > .en { font-size: .86em; line-height: 1.32; margin-top: .3em; }
+  html.en .samuri .sm-w .qt > .en { max-width: none; margin-left: 0; font-size: .52em; line-height: 1.42; }
+}

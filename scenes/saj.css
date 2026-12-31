@@ -1,0 +1,41 @@
+/* هذه لقبري (al-Ghayba 1:365–366; Kamal al-Din 2:502): captions keep to a right-hand column, dark at the edge and gone before the
+   picture; on phones they sit on top and the picture keeps the lower part. One breakpoint (820px), as in the canvas. Shape: samuri.css. */
+.saj .stage { background: #0a0806; }
+.saj .sj-t { top: 11vh; max-width: min(100%, 34rem); }
+.saj .stage::after {
+  content: ""; position: absolute; z-index: 1; inset: 0 0 0 auto; width: 62vw; pointer-events: none;
+  background: linear-gradient(to left, rgba(10, 8, 6, .82), rgba(10, 8, 6, .76) 56%, rgba(10, 8, 6, .4) 78%, rgba(10, 8, 6, 0));
+}
+.saj .cap { font-size: 1.24em; line-height: 1.95; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.saj .sj-q .qt { max-width: none; font-size: clamp(1.4rem, min(2.9vw, 5.2vh), 2.8rem); line-height: 1.75; color: var(--gold-hi); text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 26px rgba(0, 0, 0, .85); }
+.saj .kick { color: var(--green-hi); font-size: .86rem; }
+.saj .sj-d { top: 24vh; }
+.saj .sj-d .kick { font: 400 1.5rem/1.7 var(--f-naskh); color: var(--gold-hi); }
+.saj .src { background: rgba(10, 8, 6, .74); max-width: 34rem; }
+.saj .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.sj-gloss { margin: .7rem 0 0; max-width: 34rem; font: .88rem / 1.95 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .9); }
+.sj-gloss b { color: var(--gold-hi); font-weight: 500; font-size: 1.12em; }
+@media (max-width: 820px) {
+  .saj .sj-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .saj .stage::after { display: none; }
+  .saj .sj-t::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -8vh 0 -6vh; background: linear-gradient(to bottom, rgba(10, 8, 6, .93) 78%, rgba(10, 8, 6, 0)); }
+  .saj .cap { max-width: none; font-size: 1.1rem; line-height: 1.85; }
+  .saj .sj-q .qt { font-size: clamp(1.1rem, 6vw, 2.2rem); }
+  .saj .kick { font-size: .8rem; }
+  .saj .src { font-size: .66rem; margin-top: .4rem; }
+  .sj-gloss { font-size: .74rem; line-height: 1.7; margin-top: .5rem; }
+}
+html:not(.fx-on) .saj .stage::after, html:not(.fx-on) .saj .ov::before { display: none; }
+:root:not(.fx-on) .saj .stage { padding-bottom: 90vh; }
+/* English runs under each Arabic line */
+html.en .saj .cap > .en { max-width: none; }
+html.en .sj-gloss > .en { font-size: .88em; max-width: none; line-height: 1.5; }
+html.en .saj .sj-q .qt > .en { max-width: 27em; margin-left: auto; } /* under its Arabic, on the dark side of the picture */
+@media (max-width: 820px) {
+  html.en .saj .cap { font-size: 1rem; line-height: 1.6; }
+  html.en .saj .cap > .en { line-height: 1.42; }
+  html.en .saj .src { font-size: .6rem; line-height: 1.4; }
+  html.en .sj-gloss { font-size: .7rem; line-height: 1.52; margin-top: .4rem; }
+  html.en .sj-gloss > .en { font-size: .86em; line-height: 1.32; margin-top: .3em; }
+  html.en .saj .sj-q .qt > .en { max-width: none; margin-left: 0; font-size: .52em; line-height: 1.42; }
+}
